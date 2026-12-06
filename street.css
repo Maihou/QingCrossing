@@ -11,3 +11,4 @@ body{transition:opacity .16s ease-out}body.leaving{opacity:0;pointer-events:none
 @media(prefers-reduced-motion:reduce){.product main,::view-transition-old(root),::view-transition-new(root){animation:none}}
 
 .crossing{display:grid;grid-template-rows:minmax(0,1fr) auto}.crossing footer{justify-content:center;gap:0;padding:10px 5px;background:repeating-linear-gradient(175deg,transparent 0 11px,#efe6cf07 12px 13px),#181815;border-top:3px double #8b806a}.crossing nav{gap:0}.crossing nav button{border:0;border-right:1px dotted #817867;letter-spacing:.09em;padding:7px clamp(6px,2vw,26px);font-weight:600;color:#ded3b6}.crossing nav [aria-current=true]{background:#087971;color:#fff0cf;box-shadow:inset 0 -3px #d95034}.crossing footer>button{color:#c8b899;padding:8px}
+.crossing canvas:focus-visible{outline:2px solid #4bd0ba;outline-offset:-2px}

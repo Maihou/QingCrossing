@@ -5,7 +5,7 @@ const stops=[
  {name:'QingSurface',label:'西北角',area:'西北街角',yaw:.35,pitch:.26,zoom:1.38,x:-128,z:80,desc:'把桌面文件归入透明格子，在桌面日历里安排事项。'},
  {name:'QingBoard',label:'东北角',area:'东北街角',yaw:-.48,pitch:.16,zoom:1.47,x:132,z:90,desc:'把截图、文字与链接收进采风板，关联稿件，安排图文发布。'},
  {name:'QingPulse',label:'东南角',area:'东南街角',yaw:-2.52,pitch:.49,zoom:1.24,x:118,z:-85,desc:'按来源采集网页内容与评论，在本地查看任务、整理结果并导出表格。'},
- {name:'施工中',label:'西南角',area:'西南街角',yaw:-3.56,pitch:.72,zoom:1.09,x:-100,z:-68}
+ {name:'QingForm',label:'西南角',area:'西南街角',yaw:-3.56,pitch:.72,zoom:1.09,x:-100,z:-68,url:'QingForm/'}
 ];
 let objects=[],parts,origin;function group(x,z,build){parts=[];origin=[x,z];build();objects.push({x,z,parts})}
 function surface(points,color,text,tc){parts.push({p:points.map(([x,y,z])=>[x+origin[0],y,z+origin[1]]),color,text,tc})}
@@ -104,6 +104,7 @@ const nav=document.querySelector('nav');
 let shown=-1;
 function displayStop(){
  if(shown===stage)return;shown=stage;
+ canvas.setAttribute('aria-label',stage?`${stops[stage].name} · 按 Enter 进入`:'清系列十字街 · 使用方向键切换街角');
  [...nav.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===stage)))
 }
 // Integer positions are matched orthographic elevations. Between them the
@@ -153,9 +154,12 @@ function move(index){
  }
  timer=requestAnimationFrame(fly)
 }
-function address(i){return (i===4?'construction':stops[i].name)+'.html'}
-function remember(){history.replaceState({position},'')}
-stops.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.label;b.onclick=()=>move(i);nav.append(b)});
+function enterStop(i){
+ const stop=stops[i];
+ history.replaceState({position},'');
+ enterPage(stop.url??`${stop.name}.html`)
+}
+stops.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.label;if(i)b.setAttribute('aria-label',`${s.label} · ${s.name}`);b.onclick=()=>move(i);nav.append(b)});
 document.querySelector('#prev').onclick=()=>move(stage-1);document.querySelector('#next').onclick=()=>move(stage+1);
 let easing=false;
 function scrub(delta){
@@ -188,9 +192,10 @@ canvas.onpointerup=e=>{
  const rect=canvas.getBoundingClientRect();
  probe={x:(e.clientX-rect.left)*canvas.width/rect.width,y:(e.clientY-rect.top)*canvas.height/rect.height};
  picked=0;draw();probe=null;
- if(picked){remember();enterPage(address(picked))}
+ if(picked)enterStop(picked)
 };
 canvas.onpointercancel=()=>touch=null;
+canvas.addEventListener('keydown',e=>{if(e.key==='Enter'&&stage&&!flying){e.preventDefault();enterStop(stage)}});
 window.addEventListener('keydown',e=>{const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(step){e.preventDefault();move(stage+step)}});
 position=destination=Number(history.state?.position)||0;compose(position);new ResizeObserver(draw).observe(canvas)
 

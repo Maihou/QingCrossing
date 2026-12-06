@@ -11,14 +11,13 @@ function facadePrint(kind,name){
  function stroke(x,y,x2,y2,col,width=1){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=width;c.stroke()}
  function type(str,x,y,size,col){c.font='900 '+size+'px "Microsoft YaHei",sans-serif';c.fillStyle=col;c.fillText(str,x,y)}
  fill(0,0,640,400,dark);
- const display=kind===1||kind===3;
+ const display=kind===1||kind===3||kind===4;
  // Ink panels, mullions and hand-cut shutters.
  for(let x=7;x<640;x+=47){fill(x,9,40,122,dark);stroke(x,9,x,135,white,1.8);
  for(let y=16;y<133;y+=29){fill(x+4,y,31,14,rand()>.59?white:dark);stroke(x,y+20,x+37,y+20,'#8e8576')}}
  const bx=display?75:233,bw=display?365:325;
  fill(bx+4,9,bw,120,verm);fill(bx,6,bw,118,accent);
- const titles=['施工中','QingSurface','QingBoard','QingPulse','施工中'];
- type(titles[kind],bx+12,91,kind>0&&kind<4?51:69,white);
+ type(name,bx+12,91,kind?51:69,white);
  for(let i=0;i<22;i++)stroke(bx,8+i*5,bx+bw,8+i*5,'#25221c65');
  for(let i=0;i<3;i++){const x=(bx+bw+10+i*43)%603;fill(x,137,39,24,i%2?verm:green);type(['清','街','坊'][i],x+9,156,18,white)}
  fill(0,171,640,45,white);fill(0,215,640,5,accent);c.textAlign='center';type(name,320,205,33,dark);c.textAlign='left';
