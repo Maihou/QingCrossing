@@ -5,7 +5,7 @@ const stops=[
  {name:'QingSurface',label:'西北角',area:'西北街角',yaw:.35,pitch:.26,zoom:1.38,x:-128,z:80,desc:'把桌面文件归入透明格子，在桌面日历里安排事项。'},
  {name:'QingBoard',label:'东北角',area:'东北街角',yaw:-.48,pitch:.16,zoom:1.47,x:132,z:90,desc:'把截图、文字与链接收进采风板，关联稿件，安排图文发布。'},
  {name:'QingPulse',label:'东南角',area:'东南街角',yaw:-2.52,pitch:.49,zoom:1.24,x:118,z:-85,desc:'按来源采集网页内容与评论，在本地查看任务、整理结果并导出表格。'},
- {name:'QingForm',label:'西南角',area:'西南街角',yaw:-3.56,pitch:.72,zoom:1.09,x:-100,z:-68,url:'QingForm/'}
+ {name:'QingForm',label:'西南角',area:'西南街角',yaw:-3.56,pitch:.72,zoom:1.09,x:-100,z:-68,url:'https://maihou.github.io/QingForm/'}
 ];
 let objects=[],parts,origin;function group(x,z,build){parts=[];origin=[x,z];build();objects.push({x,z,parts})}
 function surface(points,color,text,tc){parts.push({p:points.map(([x,y,z])=>[x+origin[0],y,z+origin[1]]),color,text,tc})}
@@ -22,7 +22,7 @@ function building(x,z,w,d,h,name,accent,kind){
  wall(a+1,1,f+out*3,w-2,h-2,black);
  const face=parts.at(-1);
  face.art=facadePrint(kind,name||'施工中');
- face.entry=kind||4;
+ face.entry=kind||'construction.html';
  }
  for(let y=11;y<h-10;y+=23)for(let j=0;j<4;j++)for(const aSide of [a-.6,-a+.6])surface([[aSide,y,b+6+j*d/4],[aSide,y+13,b+6+j*d/4],[aSide,y+13,b+d/4+j*d/4],[aSide,y,b+d/4+j*d/4]],j%3?black:teal);
  cube(a-2,h,b-2,w+4,2,d+4,edge,slate);
@@ -154,10 +154,10 @@ function move(index){
  }
  timer=requestAnimationFrame(fly)
 }
-function enterStop(i){
- const stop=stops[i];
+function enterStop(entry){
+ const stop=stops[entry];
  history.replaceState({position},'');
- enterPage(stop.url??`${stop.name}.html`)
+ enterPage(stop?(stop.url??`${stop.name}.html`):entry)
 }
 stops.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.label;if(i)b.setAttribute('aria-label',`${s.label} · ${s.name}`);b.onclick=()=>move(i);nav.append(b)});
 document.querySelector('#prev').onclick=()=>move(stage-1);document.querySelector('#next').onclick=()=>move(stage+1);
