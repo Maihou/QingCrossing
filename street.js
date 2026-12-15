@@ -2,7 +2,7 @@ const canvas=document.querySelector('canvas'),g=canvas.getContext('2d');
 const black='#171614',paper='#e9dfc5',teal='#008680',red='#e04d30',edge='#a59a84',slate='#262521';
 const stops=[
  {name:'十字街',label:'街口',area:'清系列 · 街区全景',yaw:.16,pitch:.60,zoom:.86,x:0,z:0},
- {name:'QingSurface',label:'西北角',area:'西北街角',yaw:.35,pitch:.26,zoom:1.38,x:-128,z:80,desc:'把桌面文件归入透明格子，在桌面日历里安排事项。'},
+ {name:'QingSurface',url:'https://maihou.github.io/QingSurface/',label:'西北角',area:'西北街角',yaw:.35,pitch:.26,zoom:1.38,x:-128,z:80,desc:'把桌面文件归入透明格子，在桌面日历里安排事项。'},
  {name:'QingBoard',label:'东北角',area:'东北街角',yaw:-.48,pitch:.16,zoom:1.47,x:132,z:90,desc:'把截图、文字与链接收进采风板，关联稿件，安排图文发布。'},
  {name:'QingPulse',label:'东南角',area:'东南街角',yaw:-2.52,pitch:.49,zoom:1.24,x:118,z:-85,desc:'按来源采集网页内容与评论，在本地查看任务、整理结果并导出表格。'},
  {name:'QingForm',label:'西南角',area:'西南街角',yaw:-3.56,pitch:.72,zoom:1.09,x:-100,z:-68,url:'https://maihou.github.io/QingForm/'}
@@ -198,10 +198,3 @@ canvas.onpointercancel=()=>touch=null;
 canvas.addEventListener('keydown',e=>{if(e.key==='Enter'&&stage&&!flying){e.preventDefault();enterStop(stage)}});
 window.addEventListener('keydown',e=>{const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(step){e.preventDefault();move(stage+step)}});
 position=destination=Number(history.state?.position)||0;compose(position);new ResizeObserver(draw).observe(canvas)
-
-
-
-
-
-
-
