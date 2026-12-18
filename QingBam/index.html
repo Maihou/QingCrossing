@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4eb">
+<title>我真的摔Q · 地面不太平</title>
+<link rel="icon" href="./logo/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="machine">
+  <div class="field concrete" id="field" aria-label="摔卡场地">
+    <header>
+      <div><img class="mark" src="./wordmark.svg" alt="我真的摔Q"><div class="score"><button id="mode" aria-label="选择玩法">随便摔</button><span id="tally">战利品 0 张</span></div></div>
+      <div class="tools">
+        <button id="collect" aria-label="收下本局战利品" disabled><img src="./v4/ui/icon-collect.svg" alt=""><span id="collect-count">0</span></button>
+        <button id="history" aria-label="事故记录"><img src="./v4/ui/icon-history.svg" alt=""></button>
+        <button id="settings" aria-label="设置"><img src="./v4/ui/icon-settings.svg" alt=""></button>
+      </div>
+    </header>
+    <div id="duel" class="duel" data-side="player" hidden>
+      <div class="duel-badge"><img id="rival-face" src="./q-original.svg" alt=""><div><b id="rival-name">Q</b><span id="rival-stock"></span></div></div>
+      <strong id="turn-label" role="status"></strong>
+    </div>
+    <div id="tutorial" class="tutorial" hidden><span id="tutorial-line"></span><button id="skip-tutorial">跳过</button></div>
+    <canvas id="table" aria-label="圆卡的实时物理场地"></canvas>
+    <div id="score-fx" class="score-fx" role="status" hidden><strong></strong><small hidden>纸片变异！</small></div>
+    <div class="cast"><img id="resident" src="./q-original.svg" alt="小Q"><span id="speech" hidden></span></div>
+  </div>
+  <div class="dock">
+    <div class="handinfo"><div><b id="card-count">手牌 ∞</b><span id="handname">普通Q</span></div><div class="input-mode" aria-label="出卡方式"><button id="touch-mode" aria-pressed="true">触屏</button><button id="motion" aria-pressed="false">体感</button></div></div>
+    <div class="hand">
+      <div id="hand-fan" data-count="5" aria-hidden="true"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+      <button id="attack" aria-label="按住手牌，拖动瞄准，松手摔卡" disabled><img class="base" src="./art/joystick-base.svg" alt=""><img id="heldart" src="./first.svg" alt=""></button>
+      <button class="hand-side prev" id="prev-card" aria-label="上一张手牌">‹</button>
+      <button class="hand-side next" id="next-card" aria-label="下一张手牌">›</button>
+      <div class="hint" role="status" id="hint">正在铺卡…</div>
+    </div>
+    <nav aria-label="桌面工具">
+      <button data-open="box"><img src="./v4/ui/icon-box.svg" alt="">玩具箱</button>
+      <button data-open="field"><img src="./v4/ui/icon-field.svg" alt="">场地</button>
+      <button data-open="rival"><img src="./v4/ui/icon-rival.svg" alt="">找个Q</button>
+      <button id="relayout" aria-label="重铺并开始新局"><img src="./v4/ui/icon-reset.svg" alt="">重铺</button>
+    </nav>
+  </div>
+</main>
+<div class="shade" id="shade" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="title"><div class="panelhead"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet-preview" hidden></div><div id="content"></div><div id="sheet-footer" hidden></div></section></div>
+<div id="notice" role="status" hidden></div>
+<script src="./app.js" defer></script>
+</body></html>

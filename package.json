@@ -1,0 +1,19 @@
+{
+  "name": "qingcrossing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "node server.mjs",
+    "test": "node tests/check.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4"
+  }
+}
